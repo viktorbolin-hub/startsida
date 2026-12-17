@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viktors startsida</title>
+<meta name="claude:search" content="En lösenordsskyddad personlig morgonsida på svenska med att göra-lista, dagens album med betyg och topplistor för indie och elektroniskt. Bildtunga nyhetskort om PR-stunts, kampanjer, design, sportaffärer och startups. Lugn tidningslik layout i varma gråtoner med Klein-blått.">
+<base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=Geist+Mono:wght@400&display=swap">
+<style>
+/* VOICE everyday: a calm morning paper for one reader, with an opinion
+   IDEA a record shop's daily listening card pinned above Search System's archive index
+   PICTURE real photographs only: the album's own cover, each story's own press photo, shown large
+   COLOUR warm off-whites and greys, charcoal ink, Klein blue for actions, raspberry label, Eames pastels as dots
+   TYPE Aeonik Pro if installed, else Geist, regular only; Geist Mono microprint
+   LAYOUT laptop: greeting + figures, then a big cover left / album and rating right, then bands led by one large photo; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ef,#191817);--bg2:light-dark(#ebe8e4,#211f1e);--card:light-dark(#e5e2dd,#2a2826);--card2:light-dark(#f9f8f6,#242221);--ink:light-dark(#252423,#ebe9e5);--line:light-dark(#d5d1cb,#3b3836);--klein:light-dark(#002fa7,#3b62e6);--rasp:#d6245b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Aeonik Pro","Aeonik","Geist",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0;font-weight:400}
+b{font-weight:400}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;opacity:.6}
+.dim{opacity:.64}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+body.locked>header,body.locked>section,body.locked #secs{display:none}
+.gate{display:none;min-height:100svh;place-items:center;padding:32px max(5vw,16px)}
+body.locked .gate{display:grid}
+.gbox{width:min(440px,100%);display:grid;gap:12px}
+.gate h1{font-size:clamp(36px,6vw,52px);line-height:1.05;letter-spacing:-.03em}
+.grow{display:flex;gap:8px}
+.grow input{flex:1;min-height:44px;padding:0 12px;border-radius:5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px;opacity:.8}
+.chk input{width:20px;height:20px;accent-color:var(--klein)}
+.dl{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lockbtn{min-height:36px;padding:0 12px;border-radius:5px;border:0;background:var(--bg2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;flex:none}
+.lockbtn:hover{background:var(--card)}
+</style>
+<div class="gate" id="gate"><div class="gbox" id="gform" role="form" aria-label="Lås upp startsidan">
+  <h1>Startsida</h1>
+  <p class="dim" style="text-wrap:balance">Dagens upplaga är låst. Skriv lösenordet för att öppna den.</p>
+  <label class="ql" for="pw">Lösenord</label>
+  <div class="grow"><input id="pw" name="password" type="password" autocomplete="current-password"><button class="btn" type="button" id="gbtn">Lås upp</button></div>
+  <label class="chk"><input type="checkbox" id="remember" checked>Kom ihåg på den här enheten</label>
+  <p class="mono" id="gmsg" aria-live="polite"></p>
+  <button class="lockbtn" type="button" id="retry" hidden>Försök igen</button>
+</div></div>
+
+<style>
+.top{padding-bottom:8px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;margin-top:14px}
+.hello{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.figs{display:flex;flex-wrap:wrap;gap:10px 30px}
+.fig b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{font-size:13px;opacity:.6;white-space:nowrap}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;margin-top:26px;padding-bottom:4px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:0 12px;min-height:38px;border-radius:5px;background:var(--bg2);display:flex;align-items:center;gap:8px}
+nav a:hover{background:var(--card)}
+nav a i{width:7px;height:7px;border-radius:50%;flex:none}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="dl"><p class="mono" id="dateline"></p><button class="lockbtn" type="button" id="lock">Lås</button></div>
+  <div class="hgrid">
+    <h1 class="hello" id="hello">God morgon.</h1>
+    <div class="figs" id="figs"></div>
+  </div>
+  <nav class="scroll" aria-label="Avsnitt">
+    <a target="_self" href="#todo"><i style="background:var(--rasp)"></i>Att göra</a>
+    <a target="_self" href="#musik"><i style="background:var(--klein)"></i>Dagens album</a>
+    <a target="_self" href="#topp" id="tnav" hidden><i style="background:var(--klein)"></i>Topplistan</a>
+    <a target="_self" href="#stunts"><i style="background:#e9a9a6"></i>Kulturstunts</a>
+    <a target="_self" href="#kampanjer"><i style="background:#f3d88e"></i>Kampanjer</a>
+    <a target="_self" href="#design"><i style="background:#a9bde0"></i>Design</a>
+    <a target="_self" href="#sport"><i style="background:#a8c8bd"></i>Sports business</a>
+    <a target="_self" href="#startups"><i style="background:#f2c6a4"></i>Startups &amp; tech</a>
+    <a target="_self" href="#logg"><i style="background:var(--rasp)"></i>Musikloggen</a>
+    <a target="_self" href="#kallor"><i style="background:var(--ink)"></i>Källor</a>
+  </nav>
+</div></header>
+
+<style>
+.todo{padding-top:clamp(18px,2.5vw,32px);padding-bottom:clamp(10px,1.5vw,20px)}
+.tl{display:grid;gap:8px}
+.ti{position:relative;display:grid;grid-template-columns:136px 44px minmax(0,1fr) auto 36px;gap:2px 14px;align-items:center;padding:0 16px 0 0;min-height:64px;border-radius:5px;background:var(--bg2)}
+.ti>.tb{padding:12px 0}
+.tcl{align-self:stretch;display:flex;align-items:center;padding:12px 14px;border:0;border-radius:5px 0 0 5px;background:var(--c,var(--card));color:var(--t,var(--ink));font:inherit;font-size:15px;line-height:1.2;text-align:left;cursor:pointer;overflow-wrap:anywhere;transition:filter .15s}
+.tcl:hover{filter:brightness(1.07)}
+.tcl.none{background:var(--card);color:var(--ink);font-size:14px;opacity:.75}
+.clpop{position:fixed;z-index:70;width:min(320px,calc(100vw - 24px));max-height:min(72vh,540px);overflow:auto;padding:14px;border-radius:5px;background:var(--card2);color:var(--ink);box-shadow:0 24px 60px -18px rgba(20,18,16,.45),0 0 0 1px var(--line)}
+.clpop h4{margin:0 0 8px 8px;font-size:13px;font-weight:400;opacity:.6;font-family:"Geist Mono",ui-monospace,monospace}
+.clrow{display:flex;align-items:center;gap:6px}
+.clopt{flex:1;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 8px;border:0;border-radius:5px;background:none;color:inherit;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.clopt:hover,.clopt.on{background:var(--bg2)}
+.clopt i{width:18px;height:18px;border-radius:4px;flex:none;background:var(--c)}
+.clsw{width:34px;height:34px;padding:2px;border:0;border-radius:5px;background:none;cursor:pointer}
+.clnew{display:flex;gap:6px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.clnew input[type=text]{flex:1;min-width:0;min-height:40px;padding:0 10px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.clnew input[type=color]{width:40px;height:40px;flex:none;padding:2px;border:1px solid var(--line);border-radius:5px;background:var(--bg)}
+.clnew .btn{min-height:40px;padding:0 12px}
+.clmsg{font-size:13px;opacity:.7;margin:8px 8px 0;min-height:1em}
+.ti.done{opacity:.5}
+.ti.done h3{text-decoration:line-through}
+.tck{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:5px;color:inherit}
+.tck i{width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--ink);opacity:.55;display:grid;place-items:center;transition:background .15s,opacity .15s}
+.tck:hover i{opacity:1}
+.ti.done .tck i{background:var(--klein);box-shadow:none;opacity:1}
+.ti.done .tck i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.tb{display:flex;flex-direction:column;gap:3px}
+.tb h3{font-size:18px;line-height:1.25;letter-spacing:-.012em;text-wrap:balance}
+.tb h3 a{text-decoration:none}
+.tb h3 a:hover{text-decoration:underline}
+.tb p{font-size:15px;opacity:.72;max-width:78ch}
+.tr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.tst{font-size:13px;line-height:1;padding:6px 8px;border-radius:5px;background:var(--card2);white-space:nowrap}
+.tst.go{background:var(--rasp);color:#fff}
+.tr a{font-size:14px;white-space:nowrap;min-height:28px;display:inline-flex;align-items:center}
+.tdone{margin-top:6px}
+.tadd{display:flex;gap:8px;margin-bottom:10px}
+.tadd input{flex:1;min-height:48px;padding:0 14px;border-radius:5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px}
+.tadd input::placeholder{color:var(--ink);opacity:.45}
+.tadd .btn{min-height:48px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tdel{border:0;background:none;color:inherit;font:inherit;font-size:14px;opacity:.6;cursor:pointer;min-height:28px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.tdel:hover{opacity:1}
+.tempty{padding:14px 2px;opacity:.6;font-size:15px}
+.tdone summary{cursor:pointer;font-size:14px;opacity:.64;min-height:44px;display:flex;align-items:center}
+@media(max-width:640px){.ti{grid-template-columns:88px minmax(0,1fr) 36px;gap:0 12px;padding-right:6px}.tcl{grid-column:1;grid-row:1/span 2;font-size:13px;padding:10px}.ti>.tck{grid-column:2;grid-row:2;justify-self:start;margin-left:-10px}.ti>.tb{grid-column:2;grid-row:1;padding:12px 0 2px}.tr{grid-column:2;grid-row:2;padding-left:40px;padding-bottom:8px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start}.ti>.grip{grid-column:3;grid-row:1/span 2}}
+.grip{position:absolute;top:14px;right:14px;z-index:3;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:5px;background:var(--card2);color:var(--ink);box-shadow:0 1px 3px rgba(20,18,16,.18);cursor:grab;touch-action:none;opacity:0;transition:opacity .15s}
+.ti>.grip{position:static;align-self:center;box-shadow:none;background:transparent}
+.grip svg{width:16px;height:16px;fill:currentColor}
+.ti:hover>.grip,.grip:focus-visible,.dragghost .grip{opacity:1}
+@media (hover:none){.grip{opacity:.8}}
+body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.lifted{opacity:.25;transition:opacity .15s}
+.dragghost{position:fixed;left:0;top:0;z-index:60;margin:0;pointer-events:none;border-radius:5px;box-shadow:0 34px 70px -24px rgba(20,18,16,.5);will-change:transform}
+[data-sk].drop-top::before,[data-sk].drop-bottom::before,[data-sk].drop-left::before,[data-sk].drop-right::before{content:"";position:absolute;z-index:4;background:var(--klein);border-radius:3px;pointer-events:none}
+[data-sk].drop-top::before{left:0;right:0;top:-6px;height:3px}
+[data-sk].drop-bottom::before{left:0;right:0;bottom:-6px;height:3px}
+[data-sk].drop-left::before{top:0;bottom:0;left:-12px;width:3px}
+[data-sk].drop-right::before{top:0;bottom:0;right:-12px;width:3px}
+.settle{animation:settle .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes settle{from{transform:scale(1.025)}to{transform:none}}
+</style>
+<section class="band todo" id="todo" hidden><div class="wrap">
+  <div class="sh"><h2><i style="background:var(--rasp)"></i>Att göra</h2><p id="todo-sum"></p></div>
+  <form class="tadd" id="tadd" autocomplete="off"><label class="vh" for="tnew">Ny uppgift</label><input id="tnew" type="text" maxlength="200" placeholder="Lägg till en egen uppgift"><button class="btn" type="submit">Lägg till</button></form>
+  <div class="tl" id="tl" data-sl="todo"></div>
+</div></section>
+
+<style>
+.music{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"pic info" "about info";gap:22px clamp(24px,4vw,56px);align-items:start}
+.pic{grid-area:pic}.info{grid-area:info}.about{grid-area:about}
+.card.cover{position:relative;display:block;padding:0;aspect-ratio:1;overflow:hidden;background:var(--bg2);box-shadow:0 30px 60px -30px rgba(20,18,16,.45)}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ctype{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:clamp(18px,3vw,32px)}
+.ctype b{font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.ctype span{font-size:clamp(17px,1.8vw,22px);opacity:.64}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}
+.mcw{position:relative;display:flex;flex-direction:column}
+.mcw .mc{flex:1}
+.abt{margin-top:16px;max-width:62ch}
+.abt summary{cursor:pointer;font-size:14px;opacity:.7;min-height:36px;display:inline-flex;align-items:center}
+.abt p{font-size:15px;opacity:.8}
+.swap{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:5px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font:inherit;font-size:14px;cursor:pointer}
+.swap:hover{background:var(--bg2)}
+.swap svg{width:15px;height:15px;flex:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.swap:active svg,.swap.spin svg{transform:rotate(-360deg)}
+.mcw .swap{position:absolute;top:16px;right:16px;min-height:36px;padding:0 10px;background:var(--card2);box-shadow:0 1px 3px rgba(20,18,16,.18);z-index:3}
+.mcw .swap span{font-size:13px}
+.rise{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:5px;background:var(--klein);color:#fff;font-size:12px;vertical-align:2px}
+.fresh{animation:fr .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes fr{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+#a-sig{margin-top:10px}
+.card.mc{display:flex;flex-direction:column;gap:4px;padding:0;border-radius:5px;background:none;box-shadow:none;text-decoration:none}
+.mc .mi{position:relative;aspect-ratio:1;border-radius:5px;overflow:hidden;background:var(--card)}
+.mc .mi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mc .mt{display:flex;flex-direction:column;gap:1px;padding:6px 2px 0;font-size:15px;line-height:1.25}
+.mc .mt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc:hover .mt span:first-child{text-decoration:underline}
+.mc .mi .rise{position:absolute;left:10px;bottom:10px;margin:0}
+.info .t{font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.03em;margin:10px 0 8px;text-wrap:balance}
+.info .a{font-size:20px;opacity:.64}
+.info .why{margin-top:16px;font-size:16px;max-width:52ch}
+.tracks{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;align-items:center}
+.tracks span{font-size:14px;padding:6px 10px;border-radius:5px;background:var(--bg2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:20px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:5px;border:0;background:var(--klein);color:#fff;text-decoration:none;font:inherit;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn[disabled]{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid var(--klein);outline-offset:2px}
+.rate{margin-top:26px;padding:20px;border-radius:5px;background:var(--bg2)}
+.rate h3{font-size:22px;letter-spacing:-.02em}
+.dots{display:flex;align-items:center;gap:2px;margin:8px 0 6px -10px;flex-wrap:wrap}
+.dot{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:5px}
+.dot i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);opacity:.5;transition:background .15s,opacity .15s}
+.dot:hover i{opacity:1}
+.dot.on i{background:var(--klein);box-shadow:none;opacity:1}
+.dots .mono{margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{min-height:40px;padding:0 14px;border-radius:5px;border:0;background:var(--card2);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg)}
+.ql{display:block;font-size:14px;margin:12px 0 6px;opacity:.72}
+.rate input{width:100%;min-height:44px;padding:0 12px;border-radius:5px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:16px}
+.nudge{padding:14px 16px;margin:-6px -6px 18px;border-radius:5px;background:var(--card2)}
+.nudge .dots{margin-bottom:0}
+@media(max-width:860px){.music{grid-template-columns:minmax(0,1fr);grid-template-areas:"pic" "info" "about"}}
+</style>
+<section class="band" id="musik"><div class="wrap music">
+  <div class="pic"><a class="cover card" id="sleeve" target="_blank" rel="noopener" href="https://open.spotify.com" aria-label="Öppna dagens album i Spotify"></a></div>
+  <div class="info">
+    <p class="mono" id="a-meta">Dagens album</p>
+    <h2 class="t" id="a-title">Hämtar dagens upplaga …</h2>
+    <p class="a" id="a-artist"></p>
+    <span class="sig" id="a-sig" hidden></span>
+    <p class="why" id="a-why"></p>
+    <div class="tracks" id="a-tracks"></div>
+    <div class="acts">
+      <a class="btn" id="a-spot" href="https://open.spotify.com" target="_blank" rel="noopener">Lyssna i Spotify</a>
+      <a class="btn ghost" id="a-src" href="#" target="_blank" rel="noopener">Läs om skivan</a>
+      <button class="swap" id="a-swap" type="button" aria-label="Visa ett annat album"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.2 1.6v2.9H9.3"/></svg>Nytt förslag</button>
+      <span class="mono" id="a-count"></span>
+    </div>
+    <details class="abt" id="a-abt"><summary>Om skivan</summary><p id="a-about"></p></details>
+    <div class="rate" id="rate">
+      <div class="nudge" id="nudge" hidden></div>
+      <h3>Hur landade den?</h3>
+      <div class="dots" id="stars" role="radiogroup" aria-label="Betyg från 1 till 5"></div>
+      <div class="chips" id="verdict"></div>
+      <label class="ql" for="q-ans" id="q-label">Dagens fråga</label>
+      <input id="q-ans" type="text" maxlength="500" autocomplete="off" placeholder="Ditt svar, så kort du vill">
+      <label class="ql" for="q-fav">Favoritlåt</label>
+      <input id="q-fav" type="text" maxlength="120" autocomplete="off" placeholder="Låten som fick dig att höja volymen">
+      <div class="acts"><button class="btn" id="save" type="button">Spara betyget</button><span class="mono" id="status" aria-live="polite"></span></div>
+    </div>
+  </div>
+  <div class="about">
+    <p class="mono">Om du vill ha mer</p>
+    <div class="more" id="more"></div>
+  </div>
+</div></section>
+
+<style>
+.cgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 14px}
+.chart+.chart{margin-top:38px}
+.chh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:14px}
+.chh h3{font-size:22px;line-height:1.1;letter-spacing:-.02em}
+.ct{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.ci{position:relative;display:block;aspect-ratio:1;border-radius:5px;overflow:hidden;background:var(--card);margin-bottom:6px}
+.ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ci.ph{display:flex;align-items:flex-end;padding:12px;background:color-mix(in srgb,var(--klein) 16%,var(--card2))}
+.ci.ph b{font-size:clamp(16px,1.7vw,22px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.rk{position:absolute;top:8px;left:8px;min-width:36px;height:36px;padding:0 8px;display:grid;place-items:center;border-radius:5px;background:var(--ink);color:var(--bg);font-size:19px;line-height:1;font-variant-numeric:tabular-nums}
+.mv{position:absolute;top:8px;right:8px;padding:6px 7px;border-radius:5px;background:var(--card2);font-size:12px;line-height:1;white-space:nowrap}
+.mv.up{color:light-dark(#1f7a4d,#7ad7a6)}.mv.dn{color:var(--rasp)}.mv.new{background:var(--klein);color:#fff}
+.ct .ca,.ct .cn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;line-height:1.3}
+.ct .cn{font-size:14px;opacity:.62}
+.ct:hover .ca{text-decoration:underline}
+@media(max-width:700px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.rk{min-width:28px;height:28px;padding:0 6px;font-size:15px;top:6px;left:6px}.mv{top:6px;right:6px;padding:4px 5px;font-size:11px}.ct .ca{font-size:13px}.ct .cn{font-size:12px}.ci.ph{padding:8px}.ci.ph b{font-size:13px}}
+</style>
+<section class="band alt" id="topp" hidden><div class="wrap">
+  <div class="sh"><h2><i style="background:var(--klein)"></i>Topplistan</h2><p id="topp-sub"></p></div>
+  <div id="charts"></div>
+</div></section>
+
+<style>
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:22px}
+.sh h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.025em;line-height:1.05;display:flex;align-items:center;gap:12px}
+.sh h2 i{width:12px;height:12px;border-radius:50%;flex:none}
+.sh p{opacity:.62;font-size:15px}
+.card{position:relative;display:flex;flex-direction:column;padding:8px;border-radius:5px;background:var(--card2);text-decoration:none;box-shadow:0 1px 2px rgba(20,18,16,.05)}
+.alt .card{background:var(--bg)}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+.card:focus-visible{outline-offset:4px}
+.cv{position:relative;aspect-ratio:4/3;border-radius:5px;overflow:hidden;background:var(--bg2)}
+.cv>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.cv.ph{display:flex;align-items:flex-end;padding:14px;background:color-mix(in srgb,var(--dot,#cccccc) 45%,var(--card2))}
+.cv.ph b{font-size:clamp(20px,2vw,26px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.cb{display:flex;flex-direction:column;gap:4px;padding:10px 4px 4px;flex:1}
+.cb .mono{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{position:absolute;top:10px;left:10px;z-index:1;font-size:12px;line-height:1;padding:5px 7px;border-radius:5px;background:var(--card2);color:var(--ink)}
+.alt .pill{background:var(--bg)}
+.card h3{font-size:16px;line-height:1.25;letter-spacing:-.01em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.lead{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 24px;align-items:end;padding:10px}
+.lead.flip{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.lead.flip .cv{order:2}
+.lead .cv{aspect-ratio:3/2}
+.lead .cv.ph b{font-size:clamp(28px,3.4vw,48px)}
+.lead .cb{padding:6px 4px;gap:10px;align-self:stretch;justify-content:flex-end}
+.lead .cb .mono{font-size:13px}
+.lead h3{font-size:clamp(24px,2.4vw,32px);line-height:1.08;letter-spacing:-.025em;-webkit-line-clamp:4;line-clamp:4}
+.lead p{font-size:15px;opacity:.72;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.lead p.lens{opacity:.85;-webkit-line-clamp:2;line-clamp:2;padding-top:10px;border-top:1px solid var(--line)}
+.lead .pill{top:20px;left:20px}
+.lead.flip .pill{left:auto;right:20px}
+.rest{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
+@media(max-width:1000px){.lead,.lead.flip{grid-template-columns:minmax(0,1fr);padding:8px}.lead.flip .cv{order:0}.lead.flip .pill{right:auto;left:18px}.lead .cb{padding:14px 6px 6px}.rest{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rest>.card:last-child:nth-child(odd){grid-column:1/-1}.rest>.card:last-child:nth-child(odd) .cv{aspect-ratio:16/9}}
+@media(max-width:620px){.lead h3{font-size:24px}.card{padding:6px}.card:not(.lead) h3{font-size:15px}.rest{gap:10px}}
+.rest.few .cv{aspect-ratio:16/9}
+.lens em{font-style:normal;opacity:.62}
+.sig{display:flex;align-items:center;gap:7px;font-family:"Geist Mono",ui-monospace,monospace;font-size:13px;color:var(--klein);line-height:1.3}
+.sig::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+</style>
+<div id="secs"></div>
+
+<style>
+.lrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto minmax(0,10em);gap:6px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.lrow:last-child{border-bottom:1px solid var(--line)}
+.mini{display:flex;gap:4px}
+.mini i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ink);opacity:.45}
+.mini i.on{background:var(--klein);box-shadow:none;opacity:1}
+@media(max-width:600px){.lrow{grid-template-columns:auto minmax(0,1fr)}.lrow>:nth-child(3){grid-column:1}}
+</style>
+<section class="band alt" id="logg"><div class="wrap">
+  <div class="sh"><h2><i style="background:var(--rasp)"></i>Musikloggen</h2><p id="logsum"></p></div>
+  <div id="log"></div>
+</div></section>
+
+<style>
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:5px;background:var(--bg2);text-decoration:none;font-size:14px}
+.links a:hover{background:var(--card)}
+.links p{width:100%;margin:14px 0 6px}
+</style>
+<section class="band" id="kallor"><div class="wrap">
+  <div class="sh"><h2><i style="background:var(--ink)"></i>Källor</h2><p>Där dagens dos hämtas, när du vill gräva själv</p></div>
+  <div class="links">
+    <p class="mono">Design</p>
+    <a href="https://searchsystem.co" target="_blank" rel="noopener">Search System</a>
+    <a href="https://www.itsnicethat.com" target="_blank" rel="noopener">It's Nice That</a>
+    <a href="https://www.underconsideration.com/brandnew/" target="_blank" rel="noopener">Brand New</a>
+    <a href="https://fontsinuse.com" target="_blank" rel="noopener">Fonts In Use</a>
+    <p class="mono">Kampanjer och stunts</p>
+    <a href="https://www.thedrum.com/topics/ad-of-the-day" target="_blank" rel="noopener">The Drum, Ad of the Day</a>
+    <a href="https://www.adsoftheworld.com" target="_blank" rel="noopener">Ads of the World</a>
+    <a href="https://lbbonline.com" target="_blank" rel="noopener">LBB</a>
+    <a href="https://www.resume.se" target="_blank" rel="noopener">Resumé</a>
+    <a href="https://www.creativemoment.co" target="_blank" rel="noopener">PRmoment</a>
+    <a href="https://mschf.com" target="_blank" rel="noopener">MSCHF</a>
+    <p class="mono">Sports business och startups</p>
+    <a href="https://frontofficesports.com" target="_blank" rel="noopener">Front Office Sports</a>
+    <a href="https://www.sportico.com" target="_blank" rel="noopener">Sportico</a>
+    <a href="https://www.sportbusiness.com" target="_blank" rel="noopener">SportBusiness</a>
+    <a href="https://www.offthepitch.com" target="_blank" rel="noopener">Off The Pitch</a>
+    <a href="https://www.breakit.se" target="_blank" rel="noopener">Breakit</a>
+    <a href="https://sifted.eu" target="_blank" rel="noopener">Sifted</a>
+    <p class="mono">Musik</p>
+    <a href="https://daily.bandcamp.com" target="_blank" rel="noopener">Bandcamp Daily</a>
+    <a href="https://pitchfork.com/reviews/albums/" target="_blank" rel="noopener">Pitchfork</a>
+    <a href="https://www.thelineofbestfit.com" target="_blank" rel="noopener">The Line of Best Fit</a>
+    <a href="https://kexp.org/charts/" target="_blank" rel="noopener">KEXP Charts</a>
+  </div>
+  <p class="mono" id="foot" style="margin-top:28px">Ny upplaga varje morgon. Dina betyg styr morgondagens skiva.</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(String(u||''))?String(u):'#';
+const href=u=>esc(safe(u));
+const col=c=>/^#[0-9a-f]{3,8}$/i.test(String(c||''))?c:'#cccccc';
+const okId=id=>/^[A-Za-z0-9_~:@+-][A-Za-z0-9_.~:@+-]{0,120}$/.test(String(id||''));
+const M=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+const D=['söndag','måndag','tisdag','onsdag','torsdag','fredag','lördag'];
+const V={mer:'Mer sånt här',lagom:'Lagom',mindre:'Inte min grej'};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const p=String(s||'').split('-').map(Number);return new Date(p[0],(p[1]||1)-1,p[2]||1)};
+const sd=s=>{const d=pd(s);return isNaN(d)?'':d.getDate()+' '+M[d.getMonth()].slice(0,3)};
+const hm=t=>{const d=new Date(t);return isNaN(d)?'':String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const wk=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)};
+let ED=null,R={},db=null,dirty=false,sel={stars:0,verdict:''};
+
+function status(t){$('#status').textContent=t}
+function head(){
+  const n=new Date(),h=n.getHours();
+  $('#hello').textContent=(h<5?'God natt':h<10?'God morgon':h<17?'God dag':'God kväll')+', Viktor.';
+  let t=D[n.getDay()]+' '+n.getDate()+' '+M[n.getMonth()]+' '+n.getFullYear()+' · vecka '+wk(n)+' · '+hm(n);
+  t=t[0].toUpperCase()+t.slice(1);
+  if(ED&&ED.date&&ED.date!==iso(n))t+=' · Dagens upplaga är inte klar än, du läser den från '+sd(ED.date);
+  if(ED&&ED.notice&&ED.date===iso(n))t+=' · '+String(ED.notice).slice(0,200);
+  $('#dateline').textContent=t;
+}
+function figs(){
+  const log=Array.isArray(ED?.music_log)?ED.music_log:[];
+  const rated=log.filter(x=>Number(R[x.id]?.stars)>0);
+  const avg=rated.length?(rated.reduce((a,x)=>a+Number(R[x.id].stars),0)/rated.length).toFixed(1).replace('.',','):'–';
+  const f=[[ED?.edition??'–','Upplaga'],[log.length,'Album i loggen'],[rated.length,'Betygsatta'],[avg,'Snittbetyg']];
+  $('#figs').innerHTML=f.map(([v,l])=>`<div class="fig"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+}
+let POOL=[],CUR=null,MORE=[],SKIP=[];
+const SW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"/><path d="M12.2 1.6v2.9H9.3"/></svg>';
+const slug=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+const PK=()=>'startsida-val-'+(ED?.date||'');
+function poolInit(){
+  const raw=(Array.isArray(ED.pool)&&ED.pool.length?ED.pool:[ED.album,...(Array.isArray(ED.more)?ED.more:[])]).filter(a=>a&&typeof a==='object');
+  const seen=new Set();POOL=[];
+  raw.forEach(a=>{const id=okId(a.id)?a.id:slug((a.artist||'')+'-'+(a.title||''));if(!id||seen.has(id))return;seen.add(id);POOL.push({...a,id})});
+  let st=null;try{st=JSON.parse(localStorage.getItem(PK())||'null')}catch(err){}
+  const by=id=>POOL.find(a=>a.id===id);
+  CUR=(st&&by(st.main))||POOL[0]||null;
+  MORE=st&&Array.isArray(st.more)?st.more.map(by).filter(a=>a&&a!==CUR):[];
+  MORE=MORE.filter((a,i)=>MORE.indexOf(a)===i).slice(0,2);
+  SKIP=st&&Array.isArray(st.skip)?st.skip.filter(okId).slice(-60):[];
+  while(MORE.length<2){const n=nextFree();if(!n)break;MORE.push(n)}
+}
+function nextFree(){
+  const sh=[CUR,...MORE].filter(Boolean).map(a=>a.id);
+  const cand=POOL.filter(a=>!sh.includes(a.id));
+  return cand.find(a=>!SKIP.includes(a.id))||cand[0]||null;
+}
+function keep(){
+  const st={main:CUR?.id||'',more:MORE.map(a=>a.id),skip:SKIP};
+  try{localStorage.setItem(PK(),JSON.stringify(st))}catch(err){}
+  if(db&&okId(ED?.date)&&CUR)db.doc('picks/'+ED.date).set({date:ED.date,main:CUR.id,main_name:(CUR.artist||'')+' – '+(CUR.title||''),more:st.more,skipped:SKIP.map(id=>{const a=POOL.find(x=>x.id===id);return a?{id,name:(a.artist||'')+' – '+(a.title||'')}:{id,name:''}}),at:new Date().toISOString()}).catch(()=>{});
+}
+function moreCards(){
+  $('#more').innerHTML=MORE.map((m,i)=>`<div class="mcw"><a class="mc card" href="${href(m.spotify)}" target="_blank" rel="noopener" title="${esc([m.note||m.why||'',m.signal||''].filter(Boolean).join(' · '))}"><span class="mi">${okImg(m.img)?`<img src="${m.img}" alt="Omslaget till ${esc(m.title)}" loading="lazy" decoding="async">`:`<span class="ctype"><b style="font-size:clamp(22px,2.4vw,32px)">${esc(m.title)}</b></span>`}${m.rising?`<span class="rise">${esc(m.rising===true?'På väg upp':m.rising)}</span>`:''}</span><span class="mt"><span>${esc(m.artist)}</span><span class="dim">${esc(m.title)}</span></span></a><button class="swap" type="button" data-i="${i}" aria-label="Byt ut ${esc(m.artist)} mot ett annat album">${SW}<span>Byt</span></button></div>`).join('');
+}
+function album(){
+  const a=CUR||{};
+  $('#sleeve').innerHTML=okImg(a.img)?`<img src="${a.img}" alt="Omslaget till ${esc(a.title)} av ${esc(a.artist)}" decoding="async">`:`<span class="ctype"><b>${esc(a.title)}</b><span>${esc(a.artist)}</span></span>`;
+  $('#sleeve').href=safe(a.spotify);
+  $('#a-meta').textContent=(a===POOL[0]?'Dagens album':'Ditt val i dag')+' · släppt '+sd(a.released)+(a.label?' · '+a.label:'');
+  $('#a-title').textContent=a.title||'';
+  $('#a-artist').innerHTML=esc(a.artist||'')+(a.rising?`<span class="rise">${esc(a.rising===true?'På väg upp':a.rising)}</span>`:'');
+  $('#a-sig').hidden=!a.signal;$('#a-sig').textContent=a.signal||'';
+  $('#a-swap').hidden=POOL.length<2;
+  $('#a-count').textContent=POOL.length>1?'Förslag '+(POOL.indexOf(CUR)+1)+' av '+POOL.length:'';
+  $('#a-why').textContent=a.why||'';
+  $('#a-about').textContent=a.about||'';$('#a-abt').hidden=!a.about;
+  $('#a-tracks').innerHTML=(a.start_with||[]).length?'<span class="mono" style="background:none;padding-left:0">Börja med</span>'+(a.start_with||[]).map(t=>`<span>${esc(t)}</span>`).join(''):'';
+  $('#a-spot').href=safe(a.spotify);
+  const src=a.source||{};$('#a-src').href=safe(src.url);$('#a-src').hidden=safe(src.url)==='#';$('#a-src').textContent=src.name?'Läs om skivan hos '+src.name:'Läs om skivan';
+  $('#q-label').textContent='Dagens fråga: '+(a.question||'Något jag borde veta inför morgondagens skiva?');
+  moreCards();
+}
+const okImg=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(u||''));
+function card(c,lead,flip,dot){
+  const pic=okImg(c.img),tip=[c.text||'',c.lens?(c.lensLabel||'Lärdom')+': '+c.lens:''].filter(Boolean).join('\n\n');
+  const cv=pic?`<div class="cv"><img src="${c.img}" alt="" ${lead?'':'loading="lazy" '}decoding="async"></div>`:`<div class="cv ph" style="--dot:${col(dot)}"><b>${esc(c.src||c.title)}</b></div>`;
+  const body=lead?`${c.signal?`<span class="sig" title="Tidig signal">${esc(c.signal)}</span>`:''}<h3>${esc(c.title)}</h3>${c.text?`<p>${esc(c.text)}</p>`:''}${c.lens?`<p class="lens"><em>${esc(c.lensLabel||'Lärdom')}:</em> ${esc(c.lens)}</p>`:''}`:`<h3>${esc(c.title)}</h3>`;
+  return `<a class="card${lead?' lead':''}${lead&&flip?' flip':''}" href="${href(c.url)}" target="_blank" rel="noopener"${lead?'':` title="${esc(tip)}"`}>${cv}${c.tag?`<span class="pill">${esc(c.tag)}</span>`:''}<div class="cb"><span class="mono">${esc(c.src)} · ${esc(c.date)}</span>${body}</div></a>`;
+}
+const colsFor=r=>r<=3?Math.max(1,r):r===4||r===7||r===8?4:3;
+function secs(){
+  $('#secs').innerHTML=(ED.sections||[]).map((s,i)=>{
+    const items=[...(s.items||[])].filter(c=>c&&typeof c==='object');
+    let li=items.findIndex(c=>okImg(c.img));if(li<0&&items.length)li=0;
+    const lead=li>=0?items.splice(li,1)[0]:null;
+    return `<section class="band${i%2?' alt':''}" id="${esc(s.key)}"><div class="wrap"><div class="sh"><h2><i style="background:${col(s.dot)}"></i>${esc(s.title)}</h2><p>${esc(s.sub)}${s.more?` · <a href="${href(s.more.url)}" target="_blank" rel="noopener">${esc(s.more.label)}</a>`:''}</p></div>${lead?card(lead,true,i%2===1,s.dot):''}${items.length?`<div class="rest${items.length<3?' few':''}" style="--n:${colsFor(items.length)}">${items.map(c=>card(c,false,false,s.dot)).join('')}</div>`:''}</div></section>`}).join('');
+}
+function tile(x,i){
+  const r=Number(x.rank)||i+1,last=Number(x.last),pic=okImg(x.img);
+  let m='';
+  if(x.move==='ny')m='<span class="mv new">Ny</span>';
+  else if(last>0)m=last>r?`<span class="mv up" aria-label="Upp ${last-r} platser">↑ ${last-r}</span>`:last<r?`<span class="mv dn" aria-label="Ner ${r-last} platser">↓ ${r-last}</span>`:'<span class="mv" aria-label="Samma plats som förra veckan">=</span>';
+  return `<li><a class="ct" href="${href(x.spotify)}" target="_blank" rel="noopener" title="${esc((x.artist||'')+' – '+(x.title||'')+(x.label?' · '+x.label:'')+(x.src_pos?' · plats '+x.src_pos+' på hela listan':''))}"><span class="ci${pic?'':' ph'}">${pic?`<img src="${x.img}" alt="Omslaget till ${esc(x.title)}" loading="lazy" decoding="async">`:`<b>${esc(x.title)}</b>`}<span class="rk">${esc(r)}</span>${m}</span><span class="ca">${esc(x.artist)}</span><span class="cn">${esc(x.title)}</span></a></li>`;
+}
+function charts(){
+  const C=ED&&ED.charts&&typeof ED.charts==='object'?ED.charts:null;
+  const L=C&&Array.isArray(C.lists)?C.lists.filter(l=>l&&Array.isArray(l.items)&&l.items.length):[];
+  $('#topp').hidden=!L.length;$('#tnav').hidden=!L.length;
+  if(!L.length){$('#charts').innerHTML='';$('#topp-sub').textContent='';return}
+  $('#topp-sub').innerHTML=esc(C.sub||'')+(C.source&&C.source.url?` · <a href="${href(C.source.url)}" target="_blank" rel="noopener">${esc(C.source.name||'Källa')}</a>`:'');
+  $('#charts').innerHTML=L.map(l=>`<div class="chart"><div class="chh"><h3>${esc(l.title)}</h3><span class="mono">${esc([l.note,C.week].filter(Boolean).join(' · '))}</span></div><ol class="cgrid">${l.items.filter(x=>x&&typeof x==='object').slice(0,10).map(tile).join('')}</ol></div>`).join('');
+}
+function sorted(){return [...(Array.isArray(ED?.music_log)?ED.music_log:[])].map(x=>x&&x.date===ED?.date&&CUR&&CUR!==POOL[0]&&x.id===POOL[0]?.id?{date:x.date,id:CUR.id,artist:CUR.artist,title:CUR.title}:x).sort((a,b)=>a.date<b.date?1:-1)}
+function logr(){
+  const log=sorted();
+  $('#log').innerHTML=log.length?log.map(x=>{const r=R[x.id]||{},st=Number(r.stars)||0;
+    return `<div class="lrow"><span class="mono">${esc(sd(x.date))}</span><span>${esc(x.artist)} <span class="dim">· ${esc(x.title)}</span></span><span class="mini" role="img" aria-label="${st?st+' av 5':'Ej betygsatt'}">${[1,2,3,4,5].map(k=>`<i class="${k<=st?'on':''}"></i>`).join('')}</span><span class="mono">${esc(V[r.verdict]||(st?'':'Väntar på betyg'))}</span></div>`}).join(''):'<p class="dim">Loggen fylls på med en skiva om dagen.</p>';
+  const rated=log.filter(x=>Number(R[x.id]?.stars)>0).length;
+  $('#logsum').textContent=log.length?`${log.length} ${log.length===1?'skiva':'skivor'} sedan start · ${rated} betygsatta`:'';
+}
+function nudge(){
+  const el=$('#nudge'),prev=sorted().find(x=>x.date!==ED.date&&x.id!==CUR?.id&&!(Number(R[x.id]?.stars)>0));
+  if(!prev||!db||!okId(prev.id)){el.hidden=true;el.innerHTML='';return}
+  el.hidden=false;
+  el.innerHTML=`<p style="font-size:15px">Från ${esc(sd(prev.date))}: ${esc(prev.artist)} <span class="dim">· ${esc(prev.title)}</span>. Hann du lyssna?</p><div class="dots">${[1,2,3,4,5].map(k=>`<button class="dot" type="button" data-k="${k}" aria-label="${k} av 5"><i></i></button>`).join('')}</div>`;
+  el.dataset.id=prev.id;el.dataset.date=prev.date||'';el.dataset.name=(prev.artist||'')+' – '+(prev.title||'');
+}
+function drawStars(){
+  document.querySelectorAll('#stars .dot').forEach(b=>{const k=+b.dataset.k;b.classList.toggle('on',k<=sel.stars);b.setAttribute('aria-checked',String(k===sel.stars))});
+  $('#stars .mono').textContent=sel.stars?sel.stars+' av 5':'Inget betyg än';
+  document.querySelectorAll('#verdict .chip').forEach(b=>{const on=b.dataset.v===sel.verdict;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+}
+function form(){
+  const r=R[CUR?.id];
+  if(r&&!dirty){sel={stars:Number(r.stars)||0,verdict:r.verdict||''};$('#q-ans').value=r.answer||'';$('#q-fav').value=r.fav||'';if(r.at)status('Sparat '+hm(r.at))}
+  drawStars();
+}
+$('#stars').innerHTML=[1,2,3,4,5].map(k=>`<button class="dot" type="button" role="radio" aria-checked="false" aria-label="${k} av 5" data-k="${k}"><i></i></button>`).join('')+'<span class="mono">Inget betyg än</span>';
+$('#verdict').innerHTML=Object.entries(V).map(([v,l])=>`<button class="chip" type="button" aria-pressed="false" data-v="${v}">${l}</button>`).join('');
+$('#stars').addEventListener('click',e=>{const b=e.target.closest('.dot');if(!b)return;sel.stars=+b.dataset.k;dirty=true;drawStars();status('Inte sparat än')});
+$('#verdict').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel.verdict=sel.verdict===b.dataset.v?'':b.dataset.v;dirty=true;drawStars();status('Inte sparat än')});
+['#q-ans','#q-fav'].forEach(s=>$(s).addEventListener('input',()=>{dirty=true;status('Inte sparat än')}));
+$('#save').addEventListener('click',async()=>{
+  const a=CUR;
+  if(!a||!okId(a.id))return;
+  if(!db){status('Betyget kan bara sparas när sidan är öppen i Claude och du är inloggad.');return}
+  if(!sel.stars){status('Välj ett betyg först, en till fem prickar.');return}
+  const btn=$('#save');btn.disabled=true;status('Sparar …');
+  try{
+    await db.doc('ratings/'+a.id).set({stars:sel.stars,verdict:sel.verdict,answer:$('#q-ans').value.slice(0,500),fav:$('#q-fav').value.slice(0,120),question:a.question||'',album:(a.artist||'')+' – '+(a.title||''),date:ED.date||'',at:new Date().toISOString()});
+    dirty=false;status('Sparat '+hm(new Date())+'. Morgondagens skiva tar hänsyn till det.');
+  }catch(err){status(err&&err.code==='invalid_argument'?'Du saknar skrivrätt på den här sidan.':'Kunde inte spara just nu. Försök igen om en stund.')}
+  btn.disabled=false;
+});
+$('#nudge').addEventListener('click',async e=>{
+  const b=e.target.closest('.dot'),el=$('#nudge');if(!b||!db||!okId(el.dataset.id))return;
+  b.classList.add('on');
+  try{await db.doc('ratings/'+el.dataset.id).set({stars:+b.dataset.k,verdict:'',answer:'',fav:'',question:'',album:el.dataset.name||'',date:el.dataset.date||'',at:new Date().toISOString()})}
+  catch(err){status('Kunde inte spara betyget för den förra skivan.')}
+});
+function swapMain(){
+  if(POOL.length<2||!CUR)return;
+  if(!SKIP.includes(CUR.id))SKIP.push(CUR.id);
+  const n=nextFree();if(!n)return;
+  CUR=n;keep();dirty=false;sel={stars:0,verdict:''};$('#q-ans').value='';$('#q-fav').value='';status('');
+  album();form();logr();nudge();
+  ['#sleeve','#a-title','#a-artist','#a-why'].forEach(q=>{const el=$(q);el.classList.remove('fresh');void el.offsetWidth;el.classList.add('fresh')});
+}
+$('#a-swap').addEventListener('click',()=>{const b=$('#a-swap');b.classList.add('spin');setTimeout(()=>b.classList.remove('spin'),500);swapMain()});
+$('#more').addEventListener('click',e=>{
+  const b=e.target.closest('.swap');if(!b)return;e.preventDefault();
+  const i=+b.dataset.i,old=MORE[i];if(!old)return;
+  if(!SKIP.includes(old.id))SKIP.push(old.id);
+  MORE.splice(i,1);const n=nextFree();if(n)MORE.splice(i,0,n);
+  keep();moreCards();const w=$('#more').children[i];if(w){w.classList.add('fresh');const nb=w.querySelector('.swap');if(nb)nb.focus()}
+});
+let DONE={},ORDER={},DRAG=null;
+const OK='startsida-ordning';
+const oGet=()=>{try{return JSON.parse(localStorage.getItem(OK)||'{}')||{}}catch(err){return {}}};
+const oSet=v=>{try{localStorage.setItem(OK,JSON.stringify(v))}catch(err){}};
+const ordOf=k=>{const a=ORDER[k],b=oGet()[k],v=!a?b:!b?a:(String(a.at)>=String(b.at)?a:b);return v&&Array.isArray(v.ids)?v.ids:null};
+function arrange(items,idOf,k,newFirst){
+  const o=ordOf(k);if(!o||!o.length)return items;
+  const pos=new Map(o.map((id,i)=>[id,i]));
+  const known=items.filter(x=>pos.has(idOf(x))).sort((a,b)=>pos.get(idOf(a))-pos.get(idOf(b)));
+  const fresh=items.filter(x=>!pos.has(idOf(x)));
+  return newFirst?[...fresh,...known]:[...known,...fresh];
+}
+async function saveOrder(k,ids){
+  const v={ids:ids.slice(0,60),at:new Date().toISOString()};
+  ORDER[k]=v;const l=oGet();l[k]=v;oSet(l);
+  if(db&&okId(k)){try{await db.doc('order/'+k).set(v)}catch(err){}}
+}
+const GRIP='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="4" r="1.3"/><circle cx="10" cy="4" r="1.3"/><circle cx="6" cy="8" r="1.3"/><circle cx="10" cy="8" r="1.3"/><circle cx="6" cy="12" r="1.3"/><circle cx="10" cy="12" r="1.3"/></svg>';
+const gripBtn=t=>`<button class="grip" type="button" aria-label="Flytta: ${esc(t)}. Piltangenterna flyttar kortet.">${GRIP}</button>`;
+const DK='startsida-klart';
+const dGet=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')||{}}catch(err){return {}}};
+const dSet=v=>{try{localStorage.setItem(DK,JSON.stringify(v))}catch(err){}};
+let CLIENTS={},CLOK=false,ASSIGN={},ASOK=false,POP=null;
+const CK2='startsida-kunder',AK='startsida-kundval';
+const jGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(err){return {}}};
+const jSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(err){}};
+const cls=()=>db&&CLOK?CLIENTS:jGet(CK2);
+const asg=()=>db&&ASOK?ASSIGN:jGet(AK);
+const cslug=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+const PAL=['#002fa7','#d6245b','#2f6b4f','#e07a2f','#7a5c99','#3a7ca5','#c9a227','#8c6d46','#5b5f97','#b5446e','#a9bde0','#e9a9a6','#a8c8bd','#f2c6a4'];
+const hexOk=c=>/^#[0-9a-f]{6}$/i.test(String(c||''));
+const rgbOf=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const cdist=(a,b)=>{const x=rgbOf(a),y=rgbOf(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+const taken=(c,except)=>Object.entries(cls()).some(([id,v])=>id!==except&&v&&hexOk(v.color)&&cdist(v.color,c)<70);
+const freeColor=(want,except)=>{if(hexOk(want)&&!taken(want,except))return want.toLowerCase();return PAL.find(p=>!taken(p,except))||PAL[Object.keys(cls()).length%PAL.length]};
+const lum=c=>{const [r,g,b]=rgbOf(c).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+const inkOn=c=>{const L=lum(c);return 1.05/(L+.05)>=(L+.05)/.068?'#ffffff':'#252423'};
+async function saveClient(id,v){const l=jGet(CK2);l[id]=v;jSet(CK2,l);CLIENTS[id]=v;if(db&&okId(id)){try{await db.doc('clients/'+id).set(v)}catch(err){}}}
+async function saveAssign(tid,cid){const l=jGet(AK);if(cid===null){delete l[tid];delete ASSIGN[tid]}else{l[tid]={client:cid,at:new Date().toISOString()};ASSIGN[tid]=l[tid]}jSet(AK,l);if(db&&okId(tid)){try{if(cid===null)await db.doc('todo_client/'+tid).delete();else await db.doc('todo_client/'+tid).set(l[tid])}catch(err){}}}
+function clientOf(t){
+  const a=asg()[t.id],C=cls();
+  if(a&&a.client==='')return null;
+  if(a&&a.client&&C[a.client])return {id:a.client,...C[a.client]};
+  const name=String(t.client||(t.manual?'':t.tag)||'').trim(),id=cslug(name);if(!id)return null;
+  let v=C[id];
+  if(!v){v={name,color:freeColor(null,id),auto:true,at:new Date().toISOString()};if(!db||CLOK)saveClient(id,v)}
+  return {id,...v};
+}
+function fieldHtml(t){
+  const c=clientOf(t);
+  if(!c)return `<button class="tcl none" type="button" data-cl="${esc(t.id)}" aria-haspopup="dialog">Välj uppdrags&shy;givare</button>`;
+  const bg=hexOk(c.color)?c.color:'#cccccc';
+  return `<button class="tcl" type="button" data-cl="${esc(t.id)}" aria-haspopup="dialog" aria-label="Uppdragsgivare: ${esc(c.name)}. Byt uppdragsgivare" style="--c:${bg};--t:${inkOn(bg)}">${esc(c.name)}</button>`;
+}
+function closePop(){if(POP){POP.remove();POP=null;document.removeEventListener('pointerdown',popOutside,true)}}
+function popOutside(e){if(POP&&!POP.contains(e.target)&&!e.target.closest('.tcl'))closePop()}
+function openPop(btn){
+  const tid=btn.dataset.cl;if(POP&&POP.dataset.tid===tid){closePop();return}
+  closePop();
+  const t=tItems().find(x=>x.id===tid);if(!t)return;
+  const cur=clientOf(t),C=cls(),own=!!asg()[tid];
+  const list=Object.entries(C).filter(([id,v])=>v&&v.name).sort((a,b)=>String(a[1].name).localeCompare(String(b[1].name),'sv'));
+  const p=document.createElement('div');p.className='clpop';p.dataset.tid=tid;p.setAttribute('role','dialog');p.setAttribute('aria-label','Välj uppdragsgivare');
+  p.innerHTML=`<h4>Uppdragsgivare</h4>${list.map(([id,v])=>`<div class="clrow"><button class="clopt${cur&&cur.id===id?' on':''}" type="button" data-pick="${esc(id)}"><i style="--c:${hexOk(v.color)?v.color:'#cccccc'}"></i>${esc(v.name)}</button><input class="clsw" type="color" value="${hexOk(v.color)?v.color.toLowerCase():'#cccccc'}" data-recolor="${esc(id)}" aria-label="Ändra färg för ${esc(v.name)}"></div>`).join('')}<div class="clrow"><button class="clopt${cur?'':' on'}" type="button" data-pick=""><i style="--c:transparent;box-shadow:inset 0 0 0 1.5px var(--line)"></i>Ingen uppdragsgivare</button></div>${!t.manual&&own?'<div class="clrow"><button class="clopt" type="button" data-reset="1"><i style="--c:transparent"></i>Som i mejlet</button></div>':''}<form class="clnew"><input type="text" maxlength="40" placeholder="Ny uppdragsgivare" aria-label="Namn på ny uppdragsgivare"><input type="color" value="${freeColor()}" aria-label="Färg för ny uppdragsgivare"><button class="btn" type="submit">Lägg till</button></form><p class="clmsg" aria-live="polite"></p>`;
+  document.body.appendChild(p);POP=p;
+  const r=btn.getBoundingClientRect(),w=p.offsetWidth,ph=p.offsetHeight;
+  let x=Math.min(r.left,innerWidth-w-12),y=r.top+Math.min(r.height,56)+6;if(y+ph>innerHeight-12)y=Math.max(12,r.top-ph-6);
+  p.style.left=Math.max(12,x)+'px';p.style.top=y+'px';
+  p.addEventListener('click',async e=>{
+    const pk=e.target.closest('[data-pick]');if(pk){closePop();await saveAssign(tid,pk.dataset.pick);todo();return}
+    if(e.target.closest('[data-reset]')){closePop();await saveAssign(tid,null);todo()}
+  });
+  p.addEventListener('change',e=>{
+    const rc=e.target.closest('[data-recolor]');if(!rc)return;
+    const id=rc.dataset.recolor,v=cls()[id];if(!v)return;
+    const want=rc.value.toLowerCase(),c=freeColor(want,id);
+    saveClient(id,{...v,color:c,auto:false,at:new Date().toISOString()});
+    p.querySelector('.clmsg').textContent=c!==want?'Den färgen var upptagen, så '+v.name+' fick en annan.':'';
+    rc.value=c;const sw=rc.parentNode.querySelector('i');if(sw)sw.style.setProperty('--c',c);todo();
+  });
+  p.querySelector('.clnew').addEventListener('submit',async e=>{
+    e.preventDefault();const f=e.currentTarget,name=f.querySelector('input[type=text]').value.trim().slice(0,40),id=cslug(name);
+    if(!id){f.querySelector('input[type=text]').focus();return}
+    const want=f.querySelector('input[type=color]').value.toLowerCase(),ex=cls()[id];let c=ex&&ex.color;
+    if(!ex){c=freeColor(want,id);await saveClient(id,{name,color:c,auto:false,at:new Date().toISOString()})}
+    closePop();await saveAssign(tid,id);todo();
+  });
+  setTimeout(()=>document.addEventListener('pointerdown',popOutside,true),0);
+  const first=p.querySelector('.clopt.on')||p.querySelector('.clopt');if(first)first.focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&POP){const tid=POP.dataset.tid;closePop();const b=[...document.querySelectorAll('.tcl')].find(n=>n.dataset.cl===tid);if(b)b.focus()}});
+addEventListener('resize',()=>closePop());
+let MAN={},MANOK=false;
+const MK='startsida-egna';
+const mGet=()=>{try{return JSON.parse(localStorage.getItem(MK)||'{}')||{}}catch(err){return {}}};
+const mSet=v=>{try{localStorage.setItem(MK,JSON.stringify(v))}catch(err){}};
+const manItems=()=>Object.entries(db&&MANOK?MAN:mGet()).filter(([id,v])=>okId(id)&&v&&typeof v.title==='string'&&v.title.trim()).map(([id,v])=>({id,tag:'Egen uppgift',title:v.title,text:'',updated:String(v.at||''),date:sd(String(v.at||'').slice(0,10)),manual:true}));
+const tItems=()=>[...manItems().sort((a,b)=>b.updated.localeCompare(a.updated)),...(ED&&ED.todo&&Array.isArray(ED.todo.items)?ED.todo.items.filter(t=>t&&typeof t==='object'&&okId(t.id)):[])];
+function isDone(t){const d=DONE[t.id]||dGet()[t.id];if(!d||!d.done)return false;const a=new Date(d.at),u=new Date(t.updated);return isNaN(a)||isNaN(u)||u<=a}
+function todo(){
+  const T=tItems(),sec=$('#todo');
+  if(!ED){sec.hidden=true;$('#tl').innerHTML='';$('#todo-sum').textContent='';return}
+  sec.hidden=false;
+  const open=arrange(T.filter(t=>!isDone(t)),t=>t.id,'todo',true),done=T.filter(isDone);
+  const row=t=>{const d=isDone(t);return `<div class="ti${d?' done':''}"${d?'':` data-sk="${esc(t.id)}"`}>${fieldHtml(t)}<button class="tck" type="button" data-id="${esc(t.id)}" aria-pressed="${d}" aria-label="${d?'Ångra, inte klar':'Markera som klar'}: ${esc(t.title)}"><i></i></button><div class="tb"><span class="mono">${esc(t.tag||'')}${t.who?' · '+esc(t.who):''}${t.date?' · '+esc(t.date):''}</span><h3>${t.manual?esc(t.title):`<a href="${href(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>`}</h3>${t.text?`<p>${esc(t.text)}</p>`:''}</div><div class="tr">${t.manual?`<button class="tdel" type="button" data-del="${esc(t.id)}">Ta bort</button>`:`${t.status?`<span class="tst${t.status==='Din tur'?' go':''}">${esc(t.status)}</span>`:''}${t.due?`<span class="mono">${esc(t.due)}</span>`:''}<a href="${href(t.url)}" target="_blank" rel="noopener">Öppna mejlet</a>`}</div>${d?'':gripBtn(t.title)}</div>`};
+  $('#tl').innerHTML=(open.length?'':'<p class="tempty">Inget att göra just nu.</p>')+open.map(row).join('')+(done.length?`<details class="tdone"><summary>${done.length} ${done.length===1?'klar':'klara'}</summary><div class="tl">${done.map(row).join('')}</div></details>`:'');
+  const u=new Date(ED.todo&&ED.todo.updated);
+  $('#todo-sum').textContent=(open.length?open.length+' att göra':'Allt klart')+' · från din Gmail'+(isNaN(u)?'':' · uppdaterad '+u.getDate()+' '+M[u.getMonth()].slice(0,3)+' '+hm(u));
+}
+$('#tl').addEventListener('click',async e=>{
+  const cl=e.target.closest('.tcl');if(cl){openPop(cl);return}
+  const del=e.target.closest('.tdel');if(del){const id=del.dataset.del;if(!okId(id))return;const l=mGet();delete l[id];mSet(l);delete MAN[id];todo();if(db){try{await db.doc('todo_manual/'+id).delete()}catch(err){}}return}
+  const b=e.target.closest('.tck');if(!b)return;
+  const id=b.dataset.id,t=tItems().find(x=>x.id===id);if(!t||!okId(id))return;
+  const v={done:!isDone(t),at:new Date().toISOString()};
+  const l=dGet();l[id]=v;dSet(l);DONE[id]=v;todo();
+  if(db){try{await db.doc('todo_done/'+id).set(v)}catch(err){}}
+});
+const lists=()=>[...document.querySelectorAll('[data-sl]')];
+const keysIn=l=>[...l.querySelectorAll('[data-sk]')].map(n=>n.dataset.sk);
+$('#tadd').addEventListener('submit',async e=>{
+  e.preventDefault();const inp=$('#tnew'),title=inp.value.trim().slice(0,200);if(!title){inp.focus();return}
+  const id='egen-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),v={title,at:new Date().toISOString()};
+  const l=mGet();l[id]=v;mSet(l);MAN[id]=v;inp.value='';todo();
+  const it=[...$('#tl').querySelectorAll('[data-sk]')].find(n=>n.dataset.sk===id);if(it){it.classList.add('settle');setTimeout(()=>it.classList.remove('settle'),500)}
+  if(db){try{await db.doc('todo_manual/'+id).set(v)}catch(err){}}
+});
+function clearMark(){document.querySelectorAll('.drop-top,.drop-bottom,.drop-left,.drop-right').forEach(n=>n.classList.remove('drop-top','drop-bottom','drop-left','drop-right'))}
+function commit(k,ids,id,focus){
+  saveOrder(k,ids);
+  if(k==='todo')todo();else secs();
+  const l=lists().find(n=>n.dataset.sl===k),it=l&&[...l.querySelectorAll('[data-sk]')].find(n=>n.dataset.sk===id);
+  if(it){it.classList.add('settle');setTimeout(()=>it.classList.remove('settle'),500);if(focus){const g=it.querySelector('.grip');if(g)g.focus({preventScroll:false})}}
+}
+let AS=0,ASR=0;
+function autoscroll(y){const z=80,h=innerHeight;AS=y<z?-(z-y)/4:y>h-z?(y-(h-z))/4:0;if(AS&&!ASR){const run=()=>{if(!DRAG||!DRAG.on||!AS){ASR=0;return}scrollBy(0,AS);ASR=requestAnimationFrame(run)};ASR=requestAnimationFrame(run)}}
+document.addEventListener('pointerdown',e=>{
+  const g=e.target.closest&&e.target.closest('.grip');if(!g)return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  const item=g.closest('[data-sk]'),list=g.closest('[data-sl]');if(!item||!list)return;
+  e.preventDefault();
+  const r=item.getBoundingClientRect();
+  DRAG={g,item,list,k:list.dataset.sl,id:item.dataset.sk,pid:e.pointerId,x0:e.clientX,y0:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,w:r.width,h:r.height,on:false,ghost:null,tgt:null,after:false,vx:0,lx:e.clientX};
+  try{g.setPointerCapture(e.pointerId)}catch(err){}
+});
+document.addEventListener('pointermove',e=>{
+  const d=DRAG;if(!d||e.pointerId!==d.pid)return;
+  if(!d.on){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<5)return;
+    d.on=true;document.body.classList.add('dragging');
+    const gh=d.item.cloneNode(true);gh.classList.add('dragghost');gh.removeAttribute('data-sk');gh.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+    gh.style.width=d.w+'px';gh.style.height=d.h+'px';document.body.appendChild(gh);d.ghost=gh;d.item.classList.add('lifted')}
+  e.preventDefault();
+  const x=e.clientX,y=e.clientY;d.vx=d.vx*.7+(x-d.lx)*.3;d.lx=x;
+  const tilt=Math.max(-5,Math.min(5,d.vx*.5));
+  d.ghost.style.transform=`translate(${(x-d.dx).toFixed(1)}px,${(y-d.dy).toFixed(1)}px) rotate(${tilt.toFixed(2)}deg) scale(1.02)`;
+  clearMark();d.tgt=null;
+  const el=document.elementFromPoint(x,y),t=el&&el.closest('[data-sk]');
+  if(t&&t!==d.item&&t.closest('[data-sl]')===d.list){
+    const r=t.getBoundingClientRect(),wide=r.width>d.list.getBoundingClientRect().width*.6;
+    d.after=wide?y>r.top+r.height/2:x>r.left+r.width/2;d.tgt=t;
+    t.classList.add(wide?(d.after?'drop-bottom':'drop-top'):(d.after?'drop-right':'drop-left'));
+  }
+  autoscroll(y);
+},{passive:false});
+function endDrag(e,ok){
+  const d=DRAG;if(!d||e.pointerId!==d.pid)return;
+  DRAG=null;AS=0;document.body.classList.remove('dragging');
+  try{d.g.releasePointerCapture(d.pid)}catch(err){}
+  if(!d.on)return;
+  clearMark();if(d.ghost)d.ghost.remove();d.item.classList.remove('lifted');
+  if(ok&&d.tgt){const ids=keysIn(d.list).filter(id=>id!==d.id);let i=ids.indexOf(d.tgt.dataset.sk);if(i<0)return;if(d.after)i++;ids.splice(i,0,d.id);commit(d.k,ids,d.id,false)}
+}
+document.addEventListener('pointerup',e=>endDrag(e,true));
+document.addEventListener('pointercancel',e=>endDrag(e,false));
+document.addEventListener('keydown',e=>{
+  const g=e.target.closest&&e.target.closest('.grip');if(!g)return;
+  const dir={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(!dir)return;
+  const item=g.closest('[data-sk]'),list=g.closest('[data-sl]');if(!item||!list)return;
+  e.preventDefault();
+  const ids=keysIn(list),i=ids.indexOf(item.dataset.sk),j=i+dir;if(i<0||j<0||j>=ids.length)return;
+  ids.splice(i,1);ids.splice(j,0,item.dataset.sk);commit(list.dataset.sl,ids,item.dataset.sk,true);
+});
+function render(){head();todo();figs();poolInit();album();charts();secs();logr();nudge();form();
+  const g=new Date(ED.generated);$('#foot').textContent='Upplaga '+(ED.edition??'')+(isNaN(g)?'':' · sammanställd '+g.getDate()+' '+M[g.getMonth()].slice(0,3)+' '+hm(g))+' · Ny upplaga varje morgon. Dina betyg styr morgondagens skiva.';
+  if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+}
+head();figs();setInterval(head,30000);
+const LS='startsida-nyckel';let ENV=null;
+const fromB64=t=>Uint8Array.from(atob(String(t||'')),c=>c.charCodeAt(0));
+const toB64=u=>{let t='';u.forEach(b=>t+=String.fromCharCode(b));return btoa(t)};
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(err){return null}};
+const lsSet=v=>{try{v?localStorage.setItem(LS,JSON.stringify(v)):localStorage.removeItem(LS)}catch(err){}};
+async function derive(pw,env){const sub=window.crypto.subtle;const base=await sub.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);return new Uint8Array(await sub.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:fromB64(env.salt),iterations:Number(env.iter)||300000},base,256))}
+async function unseal(raw,env){const sub=window.crypto.subtle;const k=await sub.importKey('raw',raw,'AES-GCM',false,['decrypt']);const pt=await sub.decrypt({name:'AES-GCM',iv:fromB64(env.iv)},k,fromB64(env.data));return JSON.parse(new TextDecoder().decode(pt))}
+function show(e){ED=e;document.body.classList.remove('locked');render()}
+function lockUp(msg){document.body.classList.add('locked');$('#gmsg').textContent=msg||'';setTimeout(()=>{try{$('#pw').focus()}catch(err){}},60)}
+function wipe(){ED=null;POOL=[];CUR=null;MORE=[];SKIP=[];['#secs','#sleeve','#a-tracks','#more','#log','#figs','#tl','#charts'].forEach(s=>{$(s).innerHTML=''});$('#todo').hidden=true;$('#topp').hidden=true;$('#tnav').hidden=true;closePop();['#a-title','#a-artist','#a-why','#a-about','#logsum','#a-meta'].forEach(s=>{$(s).textContent=''});$('#q-ans').value='';$('#q-fav').value='';$('#hello').textContent='God morgon.'}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let loading=null,dbp=null;
+const CK='startsida-upplaga';
+const cacheGet=()=>{try{return JSON.parse(localStorage.getItem(CK)||'null')}catch(err){return null}};
+const cacheSet=e=>{try{localStorage.setItem(CK,JSON.stringify(e))}catch(err){}};
+function getDb(){if(!dbp)dbp=(async()=>{try{if(!window.claude||typeof window.claude.use!=='function')return null;return await window.claude.use('db')}catch(err){return null}})();return dbp}
+async function viaFile(){
+  const urls=['edition.json'];if(location.search)urls.push('edition.json'+location.search);
+  let why='';
+  for(const u of urls){
+    try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json();why='fel '+r.status}
+    catch(err){why=err&&err.name==='SyntaxError'?'filen gick inte att tolka':'ingen kontakt'}
+  }
+  throw new Error(why);
+}
+async function viaDb(){const d=await getDb();if(!d)return null;const s=await d.doc('editions/current').get();const v=s.exists?s.data():null;return v&&v.data?v:null}
+let SRC='';
+async function syncDb(e){
+  try{
+    if(!e||!e.data||e.data.length>230000)return;
+    const d=await getDb();if(!d)return;
+    const ref=d.doc('editions/current'),s=await ref.get(),v=s.exists?s.data():null;
+    if(v&&(v.iv===e.iv||v.src===e.iv))return;
+    await ref.set({enc:e.enc,kdf:e.kdf,iter:e.iter,salt:e.salt,iv:e.iv,data:e.data,src:e.iv,synced:new Date().toISOString()});
+  }catch(err){}
+}
+async function syncLight(raw,plain,env){
+  try{
+    if(SRC!=='file'||!env||!env.data||env.data.length<=230000)return;
+    const d=await getDb();if(!d)return;
+    const ref=d.doc('editions/current'),s=await ref.get(),v=s.exists?s.data():null;
+    if(v&&v.src===env.iv)return;
+    const light=JSON.parse(JSON.stringify(plain),(k,v)=>k==='img'?undefined:v);
+    const sub=window.crypto.subtle,iv=window.crypto.getRandomValues(new Uint8Array(12)),k=await sub.importKey('raw',raw,'AES-GCM',false,['encrypt']);
+    const ct=new Uint8Array(await sub.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(light))));
+    await ref.set({enc:env.enc,kdf:env.kdf,iter:env.iter,salt:env.salt,iv:toB64(iv),data:toB64(ct),src:env.iv,synced:new Date().toISOString()});
+  }catch(err){}
+}
+function load(){
+  if(loading)return loading;
+  loading=(async()=>{
+    let why='',triedDb=false;
+    for(const ms of [0,1500,4000]){
+      if(ms)await wait(ms);
+      try{const e=await viaFile();SRC='file';try{if(e&&e.data&&e.data.length<1500000)cacheSet(e)}catch(x){}syncDb(e);return e}catch(err){why=err.message||'okänt fel'}
+      if(!triedDb){triedDb=true;try{const e=await viaDb();if(e){SRC='db';return e}}catch(err){}}
+    }
+    const c=cacheGet();if(c&&c.data){SRC='cache';return c}
+    throw new Error(why);
+  })().finally(()=>{loading=null});
+  return loading;
+}
+async function boot(){
+  $('#retry').hidden=true;
+  try{
+    const e=await load();
+    if(!e||!e.data){$('#lock').hidden=true;show(e);return}
+    ENV=e;const s=lsGet();
+    if(s&&s.salt===e.salt&&s.k){try{const raw=fromB64(s.k),pl=await unseal(raw,e);show(pl);syncLight(raw,pl,e);return}catch(err){lsSet(null)}}
+    lockUp('');
+  }catch(err){lockUp('Dagens upplaga gick inte att hämta ('+(err.message||'okänt fel')+').');$('#retry').hidden=false}
+}
+let busy=false;
+async function unlock(){
+  const pw=$('#pw').value;
+  if(busy)return;
+  if(!pw){$('#gmsg').textContent='Skriv lösenordet först.';$('#pw').focus();return}
+  if(!(window.crypto&&window.crypto.subtle)){$('#gmsg').textContent='Den här webbläsaren kan inte låsa upp sidan.';return}
+  busy=true;$('#gbtn').disabled=true;
+  try{
+    if(!ENV){$('#gmsg').textContent='Hämtar dagens upplaga …';const e=await load();if(!e||!e.data){$('#lock').hidden=true;show(e);return}ENV=e}
+    $('#gmsg').textContent='Låser upp …';
+    let raw,e;
+    try{raw=await derive(pw,ENV);e=await unseal(raw,ENV)}catch(err){$('#gmsg').textContent='Fel lösenord. Försök igen.';$('#pw').select();return}
+    if($('#remember').checked)lsSet({salt:ENV.salt,k:toB64(raw)});else lsSet(null);
+    $('#pw').value='';$('#gmsg').textContent='';$('#retry').hidden=true;show(e);syncLight(raw,e,ENV);
+  }catch(err){$('#gmsg').textContent='Dagens upplaga gick inte att hämta ('+(err.message||'okänt fel')+').';$('#retry').hidden=false}
+  finally{busy=false;$('#gbtn').disabled=false}
+}
+$('#gbtn').addEventListener('click',unlock);
+$('#pw').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();unlock()}});
+$('#retry').addEventListener('click',boot);
+boot();
+$('#lock').addEventListener('click',()=>{lsSet(null);wipe();lockUp('Låst. Lösenordet är glömt på den här enheten.')});
+(async()=>{
+  try{
+    if(!window.claude||typeof window.claude.use!=='function'){status('Betyg sparas när sidan är öppen i Claude.');return}
+    const d=await window.claude.use('db');
+    if(!d){status('Betyg sparas när sidan är öppen i Claude och du är inloggad.');return}
+    db=d;
+    const t=setTimeout(()=>{if(!dirty)status('Når inte dina betyg än …')},10000);
+    db.collection('ratings').onSnapshot(s=>{
+      if(!s.metadata.fromCache)clearTimeout(t);
+      const n={};s.docs.forEach(x=>{if(x.exists)n[x.id]=x.data()||{}});R=n;
+      if(ED){figs();logr();nudge();form()}
+      if(!s.metadata.fromCache&&!dirty&&!R[CUR?.id])status('');
+    },()=>{clearTimeout(t);status('Betygen går inte att nå just nu.')});
+    db.collection('order').onSnapshot(s=>{const n={};s.docs.forEach(x=>{if(x.exists)n[x.id]=x.data()||{}});ORDER=n;if(ED&&!DRAG)todo()},()=>{});
+    db.collection('clients').onSnapshot(s=>{const n={};s.docs.forEach(x=>{if(x.exists)n[x.id]=x.data()||{}});CLIENTS=n;CLOK=true;jSet(CK2,n);if(ED&&!DRAG)todo()},()=>{});
+    db.collection('todo_client').onSnapshot(s=>{const n={};s.docs.forEach(x=>{if(x.exists)n[x.id]=x.data()||{}});ASSIGN=n;ASOK=true;jSet(AK,n);if(ED&&!DRAG)todo()},()=>{});
+    db.collection('todo_manual').onSnapshot(s=>{const n={};s.docs.forEach(x=>{if(x.exists)n[x.id]=x.data()||{}});MAN=n;MANOK=true;mSet(n);if(ED&&!DRAG)todo()},()=>{});
+    db.collection('todo_done').onSnapshot(s=>{const n={};s.docs.forEach(x=>{if(x.exists)n[x.id]=x.data()||{}});DONE=n;if(ED)todo()},()=>{});
+  }catch(err){status('Betyg sparas när sidan är öppen i Claude.')}
+})();
+}
+</script>
+</body>
+</html>
